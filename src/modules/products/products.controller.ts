@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { Types } from "mongoose";
-import { createProductSchema, updateProductSchema } from "./products.validation.js";
+import { createProductSchema, updateProductSchema, filterProductSchema } from "./products.validation.js";
 import { CreateProduct, GetAllProduct, GetSingleProduct, UpdateProduct, DeleteProduct } from "./products.service.js";
 
 
@@ -41,16 +41,18 @@ export const getSingleProductController = async(req: Request, res: Response):Pro
 }
 
 export const getAllProductController = async(req: Request, res: Response):Promise<void> => {
-  const products = await GetAllProduct();
+  const query = filterProductSchema.parse(req.query)
+  const result = await GetAllProduct(query);
   
-  if (!products) {
+  if (!result) {
     throw new Error("Products is not found")
   }
 
   res.status(200).json({
     success: true,
     message: "Featching all Products Successfull",
-    data: products,
+    data: result.products,
+    pagination: result.pagination,
   })
 }
 
