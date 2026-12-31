@@ -79,4 +79,12 @@ export const productSchema = new Schema<IProduct>(
   { timestamps: true },
 );
 
+productSchema.index({category: 1});
+productSchema.index({brand: 1});
+productSchema.index({price: 1});
+productSchema.index({createdAt: -1});
+
+productSchema.index({category: 1, price: 1})
+productSchema.index({category: 1, createdAt: -1});
+
 export const Product = model<IProduct>("Product", productSchema);
